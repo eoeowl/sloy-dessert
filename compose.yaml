@@ -1,0 +1,28 @@
+# Ubuntu/Linux. Существующий Caddy работает на хосте.
+name: sloy
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    init: true
+    network_mode: host
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://127.0.0.1:${SLOY_PORT:-5180}
+      SLOY_DATA_DIR: /data
+      SLOY_TRUSTED_PROXY: 127.0.0.1
+      SLOY_ADMIN_EMAIL: ${SLOY_ADMIN_EMAIL:?Set SLOY_ADMIN_EMAIL in .env}
+      SLOY_ADMIN_PASSWORD: ${SLOY_ADMIN_PASSWORD:?Set SLOY_ADMIN_PASSWORD in .env}
+      AllowedHosts: ${SLOY_DOMAIN:?Set SLOY_DOMAIN in .env};localhost;127.0.0.1
+      TZ: Europe/Moscow
+    volumes:
+      - sloy_data:/data
+      - sloy_uploads:/app/wwwroot/uploads
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+volumes:
+  sloy_data:
+  sloy_uploads:

@@ -1,0 +1,15 @@
+bin/
+obj/
+App_Data/
+.local/
+wwwroot/uploads/
+.env
+.env.*
+!.env.example
+backups/
+*.db
+*.db-*
+*.bak
+*.user
+*.suo
+.DS_Store

@@ -1,0 +1,14 @@
+bin
+obj
+App_Data
+.local
+.git
+wwwroot/uploads
+.env
+.env.*
+backups
+*.db
+*.db-*
+*.bak
+*.zip
+.DS_Store
