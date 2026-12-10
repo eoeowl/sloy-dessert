@@ -1,0 +1,15 @@
+{
+  "passed": 9,
+  "checks": [
+    "Linux-контейнер отвечает через Caddy HTTPS",
+    "Вход кондитера с Secure cookie за Caddy",
+    "Регистрация клиента в Production",
+    "Заказ сохраняется в Linux SQLite",
+    "Фото записывается непривилегированным пользователем",
+    "Caddy доступен после перезапуска тестовой сети",
+    "После перезапуска сохраняются заказ и вход",
+    "Фото сохраняется после перезапуска",
+    "Linux-база содержит 13 таблиц без нарушений FK"
+  ],
+  "environment": "Linux arm64 container, local Caddy HTTPS with explicitly trusted test CA"
+}
