@@ -1,0 +1,9 @@
+@inject IConfiguration Config
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#faf7f2"/><title>@ViewData["Title"] — Слой</title><link rel="icon" type="image/svg+xml" href="~/favicon.svg"/><link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/><script src="~/js/site.js" asp-append-version="true" defer></script></head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header shell"><a class="brand" asp-controller="Catalog" asp-action="Index"><span>слой</span><small>КОНДИТЕРСКАЯ НА ЗАКАЗ</small></a><nav aria-label="Главная навигация"><a asp-controller="Catalog" asp-action="Index">Каталог</a><a asp-controller="Info" asp-action="How" asp-fragment="fillings">Начинки</a><a asp-controller="Info" asp-action="How">Как заказать</a></nav><div class="header-account"><a asp-controller="Orders" asp-action="Index">Мои заказы</a>@if(User.Identity?.IsAuthenticated==true){@if(User.IsInRole("Admin")){<a class="button secondary compact" asp-controller="Admin" asp-action="Index">Кондитер</a>}else{<a class="button secondary compact" asp-controller="Account" asp-action="Profile">@User.Identity.Name</a>}}else{<a class="button secondary compact" asp-controller="Account" asp-action="Login">Войти</a>}</div></header>
+<main id="main" class="shell page-content">@await Html.PartialAsync("_Alerts")@RenderBody()</main>
+<footer class="site-footer shell"><div><a class="brand" asp-controller="Catalog" asp-action="Index"><span>слой</span></a><p>Десерты, которые становятся частью вашей истории.</p></div><p>Заказ за 3 дня · Самовывоз из кондитерской<br/><a asp-controller="Info" asp-action="Privacy">Обработка персональных данных</a></p><p>@Config["Bakery:OpeningHours"]<br/><a asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Admin">Вход для кондитера</a></p></footer>
+</body></html>
