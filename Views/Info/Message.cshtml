@@ -1,0 +1,3 @@
+@model ValueTuple<string,string>
+@{ViewData["Title"]=Model.Item1;}
+<section class="empty-state panel narrow"><h1>@Model.Item1</h1><p class="lead">@Model.Item2</p><a class="button" asp-controller="Catalog" asp-action="Index">В каталог</a></section>
